@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واتساب MR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lockScreen" class="lock">
+<div class="lock-box">
+<div class="lock-logo">MR</div>
+<h2>واتساب MR</h2>
+<p>ادخل الرمز السري</p>
+<input type="password" id="pinInput" placeholder="••••" maxlength="4" inputmode="numeric">
+<button onclick="unlockApp()">فتح</button>
+<p id="pinError"></p>
+<small>الرمز الافتراضي: 1234</small>
+</div>
+</div>
+<div id="app" class="hidden">
+<header class="top">
+<div class="top-title">واتساب <span>MR</span></div>
+<div class="top-icons">
+<button onclick="showPage('camera')">📷</button>
+<button onclick="showPage('search')">🔍</button>
+<button onclick="showPage('settings')">⋮</button>
+</div>
+</header>
+<nav class="tabs">
+<button id="tab-chats" class="active" onclick="showPage('chats')">الدردشات</button>
+<button id="tab-status" onclick="showPage('status')">الحالات</button>
+<button id="tab-calls" onclick="showPage('calls')">المكالمات</button>
+<button id="tab-groups" onclick="showPage('groups')">المجموعات</button>
+</nav>
+<main>
+<section id="page-chats" class="page active">
+<div id="chatList"></div>
+<button class="fab" onclick="newChat()">+</button>
+</section>
+<section id="page-status" class="page">
+<div class="my-status" onclick="addStatus()">
+<div class="avatar">👤</div>
+<div><b>حالتي</b><br><small>اضغط لإضافة حالة</small></div>
+</div>
+<h3>التحديثات الأخيرة</h3>
+<div id="statusList"></div>
+</section>
+<section id="page-calls" class="page">
+<div id="callList"></div>
+<button class="fab" onclick="makeCall()">📞</button>
+</section>
+<section id="page-groups" class="page">
+<div id="groupList"></div>
+<button class="fab" onclick="newGroup()">+</button>
+</section>
+<section id="page-chat" class="page">
+<header class="chat-head">
+<button onclick="showPage('chats')">←</button>
+<div class="avatar" id="chatAvatar">👤</div>
+<div class="chat-info"><b id="chatName"></b><br><small>متصل الآن</small></div>
+<button onclick="makeCall()">📞</button>
+<button onclick="makeVideoCall()">📹</button>
+<button onclick="lockOneChat()">🔒</button>
+</header>
+<div id="messages"></div>
+<div class="send-box">
+<input id="msgInput" placeholder="رسالة...">
+<button onclick="sendMsg()">➤</button>
+</div>
+</section>
+<section id="page-settings" class="page">
+<h2>الإعدادات</h2>
+<div class="set-card"><b>الاسم:</b> <span id="myName">ملك</span> <button onclick="changeName()">تغيير</button></div>
+<div class="set-card"><b>الرمز:</b> <span id="myPin">1234</span> <button onclick="changePin()">تغيير</button></div>
+<div class="set-card"><b>آخر ظهور:</b> <select id="lastSeen"><option>الكل</option><option>جهاتي</option><option>لا أحد</option></select></div>
+<div class="set-card"><b>صحين القراءة:</b> <select id="blueTick"><option>مفعلة</option><option>متوقفة</option></select></div>
+<div class="set-card"><b>الرسائل المختفية:</b> <select id="disappear"><option>متوقفة</option><option>24 ساعة</option><option>7 أيام</option></select></div>
+<button class="logout" onclick="lockApp()">قفل التطبيق 🔒</button>
+</section>
+<section id="page-search" class="page">
+<input id="searchInput" placeholder="بحث..." oninput="searchChats()">
+<div id="searchResult"></div>
+</section>
+<section id="page-camera" class="page">
+<h2>الكاميرا</h2><p>ارفع صورة كحالة او ارسلها</p>
+<input type="file" accept="image/*" onchange="sendPhoto(event)">
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+<script src="protect.js"></script>
+<script src="calls.js"></script>
+</body>
+</html>
