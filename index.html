@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>واتساب MR</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#075E54">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -92,4 +94,7 @@
 <script src="protect.js"></script>
 <script src="calls.js"></script>
 </body>
+  <script>
+if('serviceWorker' in navigator){ navigator.register('sw.js'); }
+  </script>
 </html>
